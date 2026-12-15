@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0E1015">
+  <meta name="description" content="NEXUS OS — An artistic, animated, customizable desktop-class Progressive Web App.">
+  <title>NEXUS OS — Atelier Workspace</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="nx-dark nx-anim-on nx-win-glass nx-ico-squircle nx-dock-bottom">
+    <!-- Lock Screen -->
+  <div id="nx-lock" class="nx-lock hidden">
+    <div class="nx-lock-card">
+      <div class="nx-boot-title" style="font-size:32px">NEXUS</div>
+      <div class="nx-muted" style="margin-bottom:12px">Session Locked</div>
+      <input type="password" id="nx-lock-pin" class="nx-input" placeholder="Enter PIN (or leave blank if unset)" style="text-align:center">
+      <button id="nx-lock-btn" class="nx-btn nx-btn-primary" style="width:100%;margin-top:8px">Unlock</button>
+      <div id="nx-lock-err" class="nx-muted" style="color:#ff8a70;margin-top:6px;font-size:11px"></div>
+    </div>
+  </div>
+
+  <!-- Boot Splash -->
+  <div id="nx-boot" class="nx-boot">
+    <div class="nx-boot-inner">
+      <svg class="nx-boot-logo" viewBox="0 0 512 512" width="76" height="76">
+        <rect width="512" height="512" rx="108" fill="#14171F" stroke="#F4EFE6" stroke-opacity="0.2" stroke-width="6"/>
+        <circle cx="256" cy="256" r="154" fill="none" stroke="#F4EFE6" stroke-opacity="0.22" stroke-width="6" stroke-dasharray="16 12"/>
+        <path d="M156 356 L156 156 L212 156 L300 286 L300 156 L356 156 L356 356 L300 356 L212 226 L212 356 Z" fill="#F4EFE6"/>
+        <circle cx="356" cy="156" r="24" fill="#E05A3A"/>
+      </svg>
+      <div class="nx-boot-title">NEXUS</div>
+      <div class="nx-boot-sub">ATELIER OPERATING ENVIRONMENT</div>
+      <div class="nx-boot-bar"><div></div></div>
+    </div>
+  </div>
+
+  <!-- Desktop Environment -->
+  <div id="nx-os" class="nx-os">
+    <div id="nx-wallpaper" class="nx-wallpaper"></div>
+    <div class="nx-grain"></div>
+
+    <!-- Desktop Surface -->
+    <main id="nx-desktop" class="nx-desktop">
+      <div id="nx-desktop-icons" class="nx-desktop-icons"></div>
+      <div id="nx-widgets" class="nx-widgets"></div>
+      <div id="nx-windows" class="nx-windows"></div>
+      <div id="nx-snap-preview" class="nx-snap-preview"></div>
+    </main>
+
+    <!-- Taskbar / Dock -->
+    <nav id="nx-dock" class="nx-dock" aria-label="NEXUS Dock">
+      <button id="nx-start-btn" class="nx-dock-btn nx-start-btn" title="Start Menu &amp; Launcher">
+        <svg viewBox="0 0 48 48" width="24" height="24">
+          <path d="M12 35V13h6l12 15V13h6v22h-6L18 20v15z" fill="currentColor"/>
+          <circle cx="35" cy="13" r="3.5" fill="var(--accent)"/>
+        </svg>
+      </button>
+
+      <div class="nx-dock-sep"></div>
+
+      <div id="nx-workspaces" class="nx-workspaces" title="Virtual Desktops">
+        <button class="nx-ws-btn active" data-ws="0">1</button>
+        <button class="nx-ws-btn" data-ws="1">2</button>
+        <button class="nx-ws-btn" data-ws="2">3</button>
+        <button class="nx-ws-btn" data-ws="3">4</button>
+      </div>
+
+      <div class="nx-dock-sep"></div>
+
+      <div id="nx-dock-apps" class="nx-dock-apps"></div>
+
+      <div class="nx-dock-spacer"></div>
+
+      <div class="nx-dock-tray">
+        <button id="nx-search-btn" class="nx-tray-btn" title="Global Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button id="nx-qs-btn" class="nx-tray-btn" title="Quick Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--accent)"/><circle cx="15" cy="17" r="2.5" fill="var(--accent)"/></svg>
+        </button>
+        <button id="nx-notif-btn" class="nx-tray-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span id="nx-notif-badge" class="nx-notif-badge hidden">0</span>
+        </button>
+        <div id="nx-clock-tray" class="nx-clock-tray" title="Open Clock">00:00</div>
+      </div>
+    </nav>
+
+    <!-- Start Menu / App Launcher -->
+    <aside id="nx-start-menu" class="nx-popover nx-start-menu hidden">
+      <div class="nx-start-head">
+        <div>
+          <div class="nx-start-brand">NEXUS</div>
+          <div class="nx-muted" style="font-size:11px">Atelier Operating Environment</div>
+        </div>
+        <input type="text" id="nx-start-search" class="nx-input" placeholder="Filter 35 applications...">
+      </div>
+      <div id="nx-start-cats" class="nx-start-cats"></div>
+      <div id="nx-start-grid" class="nx-start-grid"></div>
+      <div class="nx-start-foot">
+        <button class="nx-btn" id="nx-sm-settings">Settings</button>
+        <button class="nx-btn" id="nx-sm-studio">Projects Studio</button>
+        <button class="nx-btn" id="nx-sm-install" style="display:none">Install PWA</button>
+      </div>
+    </aside>
+
+    <!-- Quick Settings -->
+    <aside id="nx-quick-settings" class="nx-popover nx-qs hidden">
+      <div class="nx-qs-title">Quick Settings</div>
+      <div class="nx-qs-grid">
+        <button class="nx-qs-tile" id="qs-theme"><span>Mode</span><strong id="qs-theme-lbl">Dark</strong></button>
+        <button class="nx-qs-tile" id="qs-anim"><span>Motion</span><strong id="qs-anim-lbl">Fluid</strong></button>
+        <button class="nx-qs-tile" id="qs-widgets"><span>Widgets</span><strong id="qs-wid-lbl">On</strong></button>
+        <button class="nx-qs-tile" id="qs-wp"><span>Wallpaper</span><strong>Cycle</strong></button>
+      </div>
+      <div class="nx-qs-status">
+        <span id="qs-net">Online</span>
+        <button class="nx-mini-btn" id="qs-all-set">All Settings &rarr;</button>
+      </div>
+    </aside>
+
+    <!-- Notification Center -->
+    <aside id="nx-notif-drawer" class="nx-popover nx-notif-drawer hidden">
+      <div class="nx-toolbar-row" style="justify-content:space-between;margin-bottom:8px">
+        <strong>Notifications</strong>
+        <button class="nx-mini-btn" id="nx-notif-clear">Clear All</button>
+      </div>
+      <div id="nx-notif-list" class="nx-list"></div>
+    </aside>
+
+    <!-- Global Search (Spotlight) -->
+    <div id="nx-spotlight" class="nx-spotlight hidden">
+      <div class="nx-spot-box">
+        <input type="text" id="nx-spot-in" placeholder="Search apps, notes, tasks, or type math (e.g. 42*18)...">
+        <div id="nx-spot-res" class="nx-spot-res"></div>
+      </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="nx-ctx-menu" class="nx-ctx-menu hidden"></div>
+
+    <!-- Toast Container -->
+    <div id="nx-toasts" class="nx-toasts"></div>
+  </div>
+
+  <script src="./js/pptx-export.js"></script>
+  <script src="./js/qr-gen.js"></script>
+  <script src="./js/apps-registry.js"></script>
+  <script src="./js/apps-productivity.js"></script>
+  <script src="./js/apps-creative.js"></script>
+  <script src="./js/apps-utilities.js"></script>
+  <script src="./js/apps-media.js"></script>
+  <script src="./js/apps-system.js"></script>
+  <script src="./js/apps-extra.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
